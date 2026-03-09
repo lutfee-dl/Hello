@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Welcome to Zenith OS</title>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            height: 100vh;
+        }
+        .glass-login {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .input-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-welcome { animation: fadeIn 1s ease-out forwards; }
+    </style>
+</head>
+<body class="flex items-center justify-center relative overflow-hidden">
+
+    <div class="absolute top-0 w-full p-6 flex justify-between items-center text-white/80 text-sm font-medium z-10">
+        <div class="flex items-center gap-4">
+            <i class="fas fa-wifi"></i>
+            <span id="top-clock">15:08</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <i class="fas fa-volume-up"></i>
+            <i class="fas fa-battery-full text-emerald-400"></i>
+        </div>
+    </div>
+
+    <div class="max-w-md w-full px-6 text-center animate-welcome">
+        
+        <div class="mb-8 relative inline-block">
+            <div class="w-28 h-28 rounded-full border-4 border-white/30 p-1 shadow-2xl mx-auto">
+                <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" class="w-full h-full rounded-full object-cover">
+            </div>
+            <div class="absolute bottom-1 right-2 w-6 h-6 bg-emerald-500 border-4 border-[#1e1b4b] rounded-full"></div>
+        </div>
+
+        <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">ยินดีต้อนรับกลับมา</h1>
+        <p class="text-white/60 text-lg mb-10 font-light">กรุณาใส่รหัสผ่านเพื่อเข้าสู่ระบบ</p>
+
+        <div class="glass-login p-8 rounded-[2.5rem] relative group">
+            <form id="login-form" class="space-y-4">
+                <div class="relative">
+                    <input type="password" id="password" required
+                        class="input-glass w-full py-4 px-6 rounded-2xl text-white placeholder-white/40 outline-none text-center tracking-[0.5em] font-bold"
+                        placeholder="••••">
+                </div>
+                
+                <button type="submit" 
+                    class="w-full py-4 bg-white text-indigo-900 rounded-2xl font-bold hover:bg-indigo-50 transition-all active:scale-95 shadow-xl">
+                    เข้าสู่ระบบ <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </button>
+            </form>
+
+            <div class="mt-6 flex justify-between text-[11px] text-white/50 font-bold uppercase tracking-widest px-2">
+                <button class="hover:text-white transition">ลืมรหัสผ่าน?</button>
+                <button class="hover:text-white transition">ตั้งค่าการเข้าถึง</button>
+            </div>
+        </div>
+
+        <div class="mt-12 flex justify-center gap-10 text-white/40">
+            <button class="flex flex-col items-center gap-2 hover:text-white transition group">
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <span class="text-[10px] font-bold uppercase">Sleep</span>
+            </button>
+            <button class="flex flex-col items-center gap-2 hover:text-white transition group">
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition">
+                    <i class="fas fa-redo"></i>
+                </div>
+                <span class="text-[10px] font-bold uppercase">Restart</span>
+            </button>
+            <button class="flex flex-col items-center gap-2 hover:text-red-400 transition group">
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-red-500/10 transition">
+                    <i class="fas fa-power-off"></i>
+                </div>
+                <span class="text-[10px] font-bold uppercase">Shut Down</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ระบบนาฬิกา
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit' });
+            document.getElementById('top-clock').innerText = timeStr;
+        }
+        setInterval(updateClock, 1000);
+
+        // ระบบจำลองการเข้าสู่ระบบ
+        document.getElementById('login-form').onsubmit = (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('password').value;
+            
+            // เอฟเฟกต์การสแกนข้อมูล
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = '<i class="fas fa-spinner animate-spin"></i> กำลังตรวจสอบ...';
+            
+            setTimeout(() => {
+                alert('ยินดีต้อนรับเข้าสู่ Zenith OS v1.0');
+                // ในชีวิตจริงตรงนี้จะใช้ window.location.href = "/desktop"
+                btn.innerHTML = 'เข้าสู่ระบบ <i class="fas fa-arrow-right ml-2 text-xs"></i>';
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
